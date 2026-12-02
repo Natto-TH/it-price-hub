@@ -1,0 +1,15 @@
+{
+  "advice":     { "name": "Advice",          "type": "ร้านไอที",              "home": "https://www.advice.co.th",        "search": "https://www.google.com/search?q={q}+site:advice.co.th" },
+  "jib":        { "name": "JIB",             "type": "ร้านไอที",              "home": "https://www.jib.co.th",           "search": "https://www.google.com/search?q={q}+site:jib.co.th" },
+  "bnn":        { "name": "BaNANA",          "type": "ร้านไอที",              "home": "https://www.bnn.in.th",           "search": "https://www.google.com/search?q={q}+site:bnn.in.th" },
+  "ihavecpu":   { "name": "iHAVECPU",        "type": "ร้านไอที",              "home": "https://ihavecpu.com",            "search": "https://ihavecpu.com/product/search/{q}" },
+  "powerbuy":   { "name": "Power Buy",       "type": "ห้างไฟฟ้า/ไอที",         "home": "https://www.powerbuy.co.th",      "search": "https://www.google.com/search?q={q}+site:powerbuy.co.th" },
+  "studio7":    { "name": "Studio7",         "type": "ตัวแทน Apple",           "home": "https://www.studio7thailand.com", "search": "https://www.google.com/search?q={q}+site:studio7thailand.com" },
+  "istudio":    { "name": "iStudio",         "type": "ตัวแทน Apple",           "home": "https://www.istudio.store",       "search": "https://www.google.com/search?q={q}+site:istudio.store", "platform": "shopify" },
+  "apple":      { "name": "Apple (TH)",      "type": "แบรนด์ทางการ",            "home": "https://www.apple.com/th/",       "search": "https://www.google.com/search?q={q}+site:apple.com/th" },
+  "priceza":    { "name": "Priceza",         "type": "เว็บเทียบราคา",           "home": "https://www.priceza.com",         "search": "https://www.priceza.com/s/%E0%B8%A3%E0%B8%B2%E0%B8%84%E0%B8%B2/{slug}", "scrape": false },
+  "iprice":     { "name": "iPrice",          "type": "เว็บเทียบราคา",           "home": "https://ipricethailand.com",      "search": "https://compare.ipricethailand.com/s/{q}", "scrape": false },
+  "shopee":     { "name": "Shopee",          "type": "มาร์เก็ตเพลส",            "home": "https://shopee.co.th",            "search": "https://shopee.co.th/search?keyword={q}", "scrape": false },
+  "lazada":     { "name": "Lazada",          "type": "มาร์เก็ตเพลส",            "home": "https://www.lazada.co.th",        "search": "https://www.lazada.co.th/catalog/?q={q}", "scrape": false },
+  "gshop":      { "name": "Google Shopping", "type": "เครื่องมือค้นหาสินค้า",     "home": "https://www.google.com/shopping", "search": "https://www.google.com/search?tbm=shop&q={q}", "scrape": false }
+}
