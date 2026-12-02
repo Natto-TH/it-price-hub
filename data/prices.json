@@ -1,0 +1,308 @@
+{
+  "updatedAt": "2026-12-02T12:33:03.794Z",
+  "schedule": "อัปเดตอัตโนมัติวันละ 3 รอบ (ประมาณ 08:00 · 14:00 · 20:00 น.)",
+  "durationSec": 39,
+  "summary": {
+    "products": 3,
+    "withMedian": 3,
+    "links": 8,
+    "ok": 3
+  },
+  "stores": {
+    "advice": {
+      "name": "Advice",
+      "type": "ร้านไอที",
+      "home": "https://www.advice.co.th",
+      "search": "https://www.google.com/search?q={q}+site:advice.co.th",
+      "auto": true
+    },
+    "jib": {
+      "name": "JIB",
+      "type": "ร้านไอที",
+      "home": "https://www.jib.co.th",
+      "search": "https://www.google.com/search?q={q}+site:jib.co.th",
+      "auto": true
+    },
+    "bnn": {
+      "name": "BaNANA",
+      "type": "ร้านไอที",
+      "home": "https://www.bnn.in.th",
+      "search": "https://www.google.com/search?q={q}+site:bnn.in.th",
+      "auto": true
+    },
+    "ihavecpu": {
+      "name": "iHAVECPU",
+      "type": "ร้านไอที",
+      "home": "https://ihavecpu.com",
+      "search": "https://ihavecpu.com/product/search/{q}",
+      "auto": true
+    },
+    "powerbuy": {
+      "name": "Power Buy",
+      "type": "ห้างไฟฟ้า/ไอที",
+      "home": "https://www.powerbuy.co.th",
+      "search": "https://www.google.com/search?q={q}+site:powerbuy.co.th",
+      "auto": true
+    },
+    "studio7": {
+      "name": "Studio7",
+      "type": "ตัวแทน Apple",
+      "home": "https://www.studio7thailand.com",
+      "search": "https://www.google.com/search?q={q}+site:studio7thailand.com",
+      "auto": true
+    },
+    "istudio": {
+      "name": "iStudio",
+      "type": "ตัวแทน Apple",
+      "home": "https://www.istudio.store",
+      "search": "https://www.google.com/search?q={q}+site:istudio.store",
+      "auto": true
+    },
+    "apple": {
+      "name": "Apple (TH)",
+      "type": "แบรนด์ทางการ",
+      "home": "https://www.apple.com/th/",
+      "search": "https://www.google.com/search?q={q}+site:apple.com/th",
+      "auto": true
+    },
+    "priceza": {
+      "name": "Priceza",
+      "type": "เว็บเทียบราคา",
+      "home": "https://www.priceza.com",
+      "search": "https://www.priceza.com/s/%E0%B8%A3%E0%B8%B2%E0%B8%84%E0%B8%B2/{slug}",
+      "auto": false
+    },
+    "iprice": {
+      "name": "iPrice",
+      "type": "เว็บเทียบราคา",
+      "home": "https://ipricethailand.com",
+      "search": "https://compare.ipricethailand.com/s/{q}",
+      "auto": false
+    },
+    "shopee": {
+      "name": "Shopee",
+      "type": "มาร์เก็ตเพลส",
+      "home": "https://shopee.co.th",
+      "search": "https://shopee.co.th/search?keyword={q}",
+      "auto": false
+    },
+    "lazada": {
+      "name": "Lazada",
+      "type": "มาร์เก็ตเพลส",
+      "home": "https://www.lazada.co.th",
+      "search": "https://www.lazada.co.th/catalog/?q={q}",
+      "auto": false
+    },
+    "gshop": {
+      "name": "Google Shopping",
+      "type": "เครื่องมือค้นหาสินค้า",
+      "home": "https://www.google.com/shopping",
+      "search": "https://www.google.com/search?tbm=shop&q={q}",
+      "auto": false
+    }
+  },
+  "products": [
+    {
+      "id": "ryzen7-9800x3d",
+      "name": "AMD Ryzen 7 9800X3D (กล่อง)",
+      "cat": "cpu",
+      "brand": "AMD",
+      "spec": "8C/16T · 4.7–5.2GHz · L3 96MB · AM5 · 120W",
+      "q": "Ryzen 7 9800X3D",
+      "msrp": null,
+      "stats": {
+        "median": 16990,
+        "min": 16990,
+        "max": 16990,
+        "avg": 16990,
+        "count": 1,
+        "spread": 0,
+        "oosOnly": false
+      },
+      "trend": [
+        [
+          "2026-12-02",
+          16990,
+          16990
+        ]
+      ],
+      "offers": [
+        {
+          "store": "advice",
+          "url": "https://www.advice.co.th/product/cpu/amd-am5/cpu-amd-am5-ryzen-7-9800x3d",
+          "checkedAt": "2026-12-02T12:33:03.794Z",
+          "ok": false,
+          "error": "HTTP 403",
+          "stale": false,
+          "outlier": false,
+          "vsMedian": null,
+          "use": false
+        },
+        {
+          "store": "jib",
+          "url": "https://www.jib.co.th/web/product/readProduct/71891/2596/",
+          "checkedAt": "2026-12-02T12:33:03.794Z",
+          "ok": true,
+          "price": 16990,
+          "availability": "in",
+          "title": "CPU (ซีพียู) AMD RYZEN 7 9800X3D - 8C 16T 4.7-5.2GHz (AMD SOCKET AM5) (ระบบระบายความร้อนไม่รวมอยู่ในสินค้า)",
+          "method": "json-ld",
+          "lastOk": "2026-12-02T12:33:03.794Z",
+          "prevPrice": null,
+          "changedAt": null,
+          "stale": false,
+          "outlier": false,
+          "vsMedian": 0,
+          "use": true
+        },
+        {
+          "store": "bnn",
+          "url": "https://www.bnn.in.th/th/p/amd-cpu-ryzen-7-9800x3d-47ghz-8c16t-am5-9000series-730143315289_z3qxvv",
+          "checkedAt": "2026-12-02T12:33:03.794Z",
+          "ok": false,
+          "error": "HTTP 403",
+          "stale": false,
+          "outlier": false,
+          "vsMedian": null,
+          "use": false
+        },
+        {
+          "store": "ihavecpu",
+          "url": "https://ihavecpu.com/product/25098/cpu-(%E0%B8%8B%E0%B8%B5%E0%B8%9E%E0%B8%B5%E0%B8%A2%E0%B8%B9)-amd-am5-ryzen-7-9800x3d-4.7ghz-8c-16t-(3y)",
+          "checkedAt": "2026-12-02T12:33:03.794Z",
+          "ok": false,
+          "error": "HTTP 403",
+          "stale": false,
+          "outlier": false,
+          "vsMedian": null,
+          "use": false
+        },
+        {
+          "store": "priceza",
+          "url": "https://www.priceza.com/s/%E0%B8%A3%E0%B8%B2%E0%B8%84%E0%B8%B2/amd-ryzen-7-9800x3d",
+          "checkedAt": "2026-12-02T12:33:03.794Z",
+          "linkOnly": true,
+          "stale": false,
+          "outlier": false,
+          "vsMedian": null,
+          "use": false
+        }
+      ]
+    },
+    {
+      "id": "asus-dual-rtx5060-oc",
+      "name": "ASUS Dual GeForce RTX 5060 OC Edition 8GB GDDR7",
+      "cat": "gpu",
+      "brand": "ASUS",
+      "spec": "8GB GDDR7 · พัดลม Axial-tech คู่ · หนา 2.5 สล็อต",
+      "q": "ASUS Dual RTX 5060 OC",
+      "msrp": null,
+      "stats": {
+        "median": 17900,
+        "min": 17900,
+        "max": 17900,
+        "avg": 17900,
+        "count": 1,
+        "spread": 0,
+        "oosOnly": false
+      },
+      "trend": [
+        [
+          "2026-12-02",
+          17900,
+          17900
+        ]
+      ],
+      "offers": [
+        {
+          "store": "advice",
+          "url": "https://www.advice.co.th/product/graphic-card-vga-/nvidia-5000-series/vga-asus-geforce-rtx-5060-dual-o8g-8gb-gddr7",
+          "checkedAt": "2026-12-02T12:33:03.794Z",
+          "ok": false,
+          "error": "HTTP 403",
+          "stale": false,
+          "outlier": false,
+          "vsMedian": null,
+          "use": false
+        },
+        {
+          "store": "jib",
+          "url": "https://www.jib.co.th/web/product/readProduct/76790/2988/VGA--%E0%B8%81%E0%B8%B2%E0%B8%A3%E0%B9%8C%E0%B8%94%E0%B9%81%E0%B8%AA%E0%B8%94%E0%B8%87%E0%B8%9C%E0%B8%A5--ASUS-DUAL-GEFORCE-RTX-5060-8GB-GDDR7-OC-EDITION",
+          "checkedAt": "2026-12-02T12:33:03.794Z",
+          "ok": true,
+          "price": 17900,
+          "availability": "in",
+          "title": "VGA (การ์ดแสดงผล) ASUS DUAL GEFORCE RTX 5060 8GB GDDR7 OC EDITION",
+          "method": "json-ld",
+          "lastOk": "2026-12-02T12:33:03.794Z",
+          "prevPrice": null,
+          "changedAt": null,
+          "stale": false,
+          "outlier": false,
+          "vsMedian": 0,
+          "use": true
+        }
+      ]
+    },
+    {
+      "id": "iphone-17-256",
+      "name": "iPhone 17 256GB",
+      "cat": "phone",
+      "brand": "Apple",
+      "spec": "รุ่นเริ่มต้นของ iPhone 17 ซีรีส์",
+      "q": "iPhone 17 256GB",
+      "msrp": {
+        "price": 29900,
+        "source": "MGR Online",
+        "date": "2025-09-09",
+        "url": "https://mgronline.com/cyberbiz/detail/9680000086484"
+      },
+      "stats": {
+        "median": 34900,
+        "min": 34900,
+        "max": 34900,
+        "avg": 34900,
+        "count": 1,
+        "spread": 0,
+        "oosOnly": false
+      },
+      "trend": [
+        [
+          "2026-12-02",
+          34900,
+          34900
+        ]
+      ],
+      "offers": [
+        {
+          "store": "powerbuy",
+          "url": "https://www.powerbuy.co.th/th/product/APPLE-iPhone-17-256GB-Black-307488",
+          "checkedAt": "2026-12-02T12:33:03.794Z",
+          "ok": false,
+          "error": "HTTP 403",
+          "stale": false,
+          "outlier": false,
+          "vsMedian": null,
+          "use": false
+        },
+        {
+          "store": "apple",
+          "url": "https://www.apple.com/th/shop/buy-iphone/iphone-17",
+          "checkedAt": "2026-12-02T12:33:03.794Z",
+          "ok": true,
+          "price": 34900,
+          "availability": "unknown",
+          "title": "iPhone 17",
+          "method": "json-ld",
+          "lastOk": "2026-12-02T12:33:03.794Z",
+          "prevPrice": null,
+          "changedAt": null,
+          "stale": false,
+          "outlier": false,
+          "vsMedian": 0,
+          "use": true
+        }
+      ]
+    }
+  ]
+}
