@@ -47,3 +47,16 @@
     }
   ]
 }
+    {
+      "id": "kingston-fury-ddr5-32gb-6000",
+      "name": "RAM DDR5 (32GB/6000MHz) Kingston Fury Beast (Black)",
+      "cat": "ram",
+      "brand": "Kingston",
+      "spec": "32GB (16x2) DDR5 6000MHz CL30",
+      "q": "Kingston Fury Beast DDR5 32GB 6000",
+      "links": {
+        "advice": "https://www.advice.co.th/product/ram-notebook-/ram-ddr5-6000-mhz/ram-ddr5-32gb-16gbx2-6000mhz-kingston-fury-beast-black-kf560c30bbk2-32",
+        "jib": "https://www.jib.co.th/web/product/readProduct/...",
+        "ihavecpu": "https://ihavecpu.com/product/..."
+      }
+    }
