@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta id="vp" name="viewport" content="width=device-width, initial-scale=1">
+<title>IT Price Hub | ราคากลางอุปกรณ์ไอที เทียบทุกร้าน</title>
+<meta name="description" content="ราคากลางอุปกรณ์ไอที อัปเดตอัตโนมัติจากหลายร้าน เทียบร้านที่คุ้มที่สุด พร้อมลิงก์แหล่งที่มาทุกราคา">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f1f5f9;--card:#fff;--line:#e2e8f0;--text:#0f172a;--muted:#64748b;
+  --brand:#2563eb;--brand-soft:#dbeafe;--ok:#15803d;--ok-soft:#dcfce7;
+  --bad:#b91c1c;--bad-soft:#fee2e2;--warn:#b45309;--warn-soft:#fef3c7;--dark:#0f172a;--r:14px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Noto Sans Thai',system-ui,sans-serif;background:var(--bg);color:var(--text);line-height:1.55}
+a{color:var(--brand);text-decoration:none}
+a:hover{text-decoration:underline}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none}
+section{scroll-margin-top:72px}
+
+/* ===== โครงหน้า: PC กว้างเต็มจอ / มือถือแคบแบบแอป ===== */
+.app{margin:0 auto;min-height:100vh;background:var(--bg)}
+body[data-mode="pc"] .app{max-width:1280px}
+body[data-mode="mobile"]{background:#cbd5e1}
+body[data-mode="mobile"] .app{max-width:440px;padding-bottom:80px;box-shadow:0 0 30px rgba(15,23,42,.18)}
+header{position:sticky;top:0;z-index:30;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 16px;background:var(--dark);color:#fff}
+.logo{font-weight:700;font-size:1.05rem;line-height:1.25}
+.logo small{display:block;font-weight:400;font-size:.7rem;color:#94a3b8}
+.mode-switch{display:flex;flex-shrink:0;background:#1e293b;border-radius:999px;padding:3px}
+.mode-switch button{padding:6px 12px;border-radius:999px;font-size:.85rem;color:#cbd5e1;white-space:nowrap}
+.mode-switch button.on{background:#fff;color:var(--dark);font-weight:600}
+.hero{padding:24px 16px 18px;background:linear-gradient(135deg,#1d4ed8,#0ea5e9);color:#fff}
+.hero h1{font-size:1.6rem;line-height:1.3}
+body[data-mode="mobile"] .hero h1{font-size:1.2rem}
+.hero p{opacity:.9;font-size:.9rem;margin-top:4px}
+.updated{display:inline-block;margin-top:12px;padding:6px 12px;border-radius:10px;background:rgba(15,23,42,.35);font-size:.85rem}
+.updated span{opacity:.8}
+.search{display:flex;max-width:720px;margin-top:12px;background:#fff;border-radius:12px;overflow:hidden}
+.search input{flex:1;min-width:0;border:0;outline:none;padding:12px 14px;color:var(--text)}
+.search button{padding:0 16px;color:var(--muted)}
+.stats{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.stats span{background:rgba(255,255,255,.18);padding:3px 10px;border-radius:999px;font-size:.8rem}
+.layout{padding:16px}
+body[data-mode="pc"] .layout{display:grid;grid-template-columns:260px 1fr;gap:20px;align-items:start}
+body[data-mode="pc"] aside{position:sticky;top:72px;max-height:calc(100vh - 88px);overflow-y:auto}
+main{min-width:0}
+
+/* ===== หมวดหมู่ & ตัวกรอง ===== */
+.box{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:14px;margin-bottom:14px}
+.box h3{font-size:.8rem;font-weight:600;color:var(--muted);margin:12px 0 6px}
+.cat-box h3{margin-top:0}
+.cats{display:flex;gap:4px}
+body[data-mode="pc"] .cats{flex-direction:column}
+.cat{display:flex;align-items:center;gap:8px;padding:7px 10px;border-radius:10px;font-size:.9rem;white-space:nowrap;text-align:left}
+.cat:hover{background:var(--bg)}
+.cat.on{background:var(--brand-soft);color:var(--brand);font-weight:600}
+.cat .n{margin-left:auto;font-size:.75rem;color:var(--muted)}
+body[data-mode="mobile"] .cat-box{background:none;border:0;padding:0;margin-bottom:10px}
+body[data-mode="mobile"] .cat-box h3,body[data-mode="mobile"] .cat .n{display:none}
+body[data-mode="mobile"] .cats{overflow-x:auto;gap:6px;padding-bottom:4px;scrollbar-width:none}
+body[data-mode="mobile"] .cats::-webkit-scrollbar{display:none}
+body[data-mode="mobile"] .cat{flex-shrink:0;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:6px 12px;font-size:.85rem}
+body[data-mode="mobile"] .cat.on{background:var(--brand);border-color:var(--brand);color:#fff}
+.filters summary{cursor:pointer;font-weight:600;font-size:.9rem}
+.filters select{width:100%;padding:8px;border:1px solid var(--line);border-radius:8px;background:#fff}
+.shop-filter{display:flex;flex-direction:column;gap:4px;font-size:.88rem}
+body[data-mode="mobile"] .shop-filter{flex-flow:row wrap;gap:4px 14px}
+.shop-filter label{display:flex;align-items:center;gap:6px;cursor:pointer}
+.hint{margin-top:8px;font-size:.75rem;color:var(--muted)}
+
+/* ===== การ์ดสินค้า ===== */
+.toolbar{font-size:.9rem;color:var(--muted);margin-bottom:10px}
+.grid{display:grid;gap:14px}
+body[data-mode="pc"] .grid{grid-template-columns:repeat(auto-fill,minmax(320px,1fr))}
+.card{display:flex;flex-direction:column;gap:8px;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:14px}
+.meta{display:flex;flex-wrap:wrap;gap:6px}
+.tag{background:var(--bg);color:var(--muted);font-size:.75rem;padding:2px 8px;border-radius:999px}
+.card h3{font-size:1rem;line-height:1.35}
+.spec{font-size:.82rem;color:var(--muted)}
+.mid{display:flex;justify-content:space-between;align-items:flex-end;gap:8px;background:var(--brand-soft);border-radius:10px;padding:8px 10px}
+.mid small{display:block;font-size:.72rem;color:var(--brand)}
+.mid b{font-size:1.4rem;color:var(--brand)}
+.mid .rng{font-size:.75rem;color:var(--muted);text-align:right}
+.mid.none{background:var(--warn-soft)}
+.mid.none small,.mid.none b{color:var(--warn)}
+.mid.none b{font-size:.88rem;font-weight:600}
+.rec{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;padding:8px 10px;border-radius:10px;background:var(--ok-soft);font-size:.88rem}
+.rec.warn{background:var(--warn-soft);color:var(--warn)}
+.save{color:var(--ok);font-size:.8rem;font-weight:600}
+.trend{display:flex;align-items:center;gap:8px;font-size:.8rem;color:var(--muted)}
+.msrp{font-size:.78rem;color:var(--muted)}
+.offers summary{cursor:pointer;font-size:.85rem;font-weight:500;color:var(--brand)}
+.offers ul{list-style:none;display:flex;flex-direction:column;gap:6px;margin-top:6px}
+.offers li{border:1px solid var(--line);border-radius:10px;padding:7px 10px;font-size:.85rem}
+.offers li.pick{border-color:#86efac;background:#f0fdf4}
+.offers .row{display:flex;justify-content:space-between;gap:8px}
+.offers .p{font-weight:700;white-space:nowrap}
+.offers .p.na{font-weight:500;font-size:.8rem;color:var(--warn)}
+.offers .note{display:flex;flex-wrap:wrap;align-items:center;gap:4px 6px;margin-top:2px;font-size:.75rem;color:var(--muted)}
+.chip{padding:0 7px;border-radius:999px;background:var(--bg);font-size:.7rem;color:var(--muted)}
+.chip.in{background:var(--ok-soft);color:var(--ok)}
+.chip.out{background:var(--bad-soft);color:var(--bad)}
+.chip.warn{background:var(--warn-soft);color:var(--warn)}
+.down{color:var(--ok)!important}
+.up{color:var(--bad)!important}
+.vs{font-weight:600}
+.low{margin-left:4px;padding:1px 6px;border-radius:999px;background:var(--ok);color:#fff;font-size:.65rem;vertical-align:middle}
+.live-btn{margin-top:auto;padding:8px 12px;border:1px solid var(--brand);border-radius:10px;color:var(--brand);font-size:.85rem;font-weight:500}
+.live-btn:hover{background:var(--brand-soft)}
+.empty{padding:24px;text-align:center;color:var(--muted);background:var(--card);border:1px dashed #94a3b8;border-radius:var(--r)}
+.empty .live-btn{margin-top:12px}
+
+/* ===== เทียบร้าน / ค้นราคาสด ===== */
+.panel{margin-top:18px;padding:16px;background:var(--card);border:1px solid var(--line);border-radius:var(--r)}
+.panel h2{font-size:1.1rem}
+.sub{font-size:.85rem;color:var(--muted);margin:2px 0 12px}
+.tbl{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:.85rem}
+th,td{padding:8px;border-bottom:1px solid var(--line);text-align:left;white-space:nowrap}
+th{font-size:.75rem;font-weight:600;color:var(--muted)}
+td small{color:var(--muted)}
+.other{margin-top:10px;font-size:.82rem;color:var(--muted)}
+.links{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+body[data-mode="pc"] .links{grid-template-columns:repeat(4,1fr)}
+.links a{padding:8px 10px;border:1px solid var(--line);border-radius:10px;font-weight:600;font-size:.9rem}
+.links a:hover{background:var(--brand-soft);border-color:var(--brand);text-decoration:none}
+.links small{display:block;font-weight:400;font-size:.72rem;color:var(--muted)}
+footer{padding:18px 4px 6px;font-size:.78rem;line-height:1.7;color:var(--muted)}
+
+/* ===== เมนูล่าง (เฉพาะโหมดมือถือ) ===== */
+.bnav{display:none}
+body[data-mode="mobile"] .bnav{display:grid;grid-template-columns:repeat(3,1fr);position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:440px;z-index:30;background:#fff;border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
+.bnav a{display:flex;flex-direction:column;align-items:center;padding:8px 0;font-size:.72rem;color:var(--muted)}
+.bnav a span{font-size:1.2rem;line-height:1.3}
+.bnav a:hover{color:var(--brand);text-decoration:none}
+
+/* ===== หน้าต่างเลือกอุปกรณ์ ===== */
+.picker{position:fixed;inset:0;z-index:50;display:none;align-items:center;justify-content:center;padding:20px;background:rgba(15,23,42,.75)}
+.picker.show{display:flex}
+.pbox{width:100%;max-width:420px;padding:24px;text-align:center;background:#fff;border-radius:18px}
+.pbox h2{font-size:1.2rem}
+.pbox p{margin:6px 0 16px;font-size:.9rem;color:var(--muted)}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.opts button{padding:18px 8px;border:2px solid var(--line);border-radius:14px;font-weight:600}
+.opts button span{display:block;font-size:2.2rem}
+.opts button:hover,.opts button.guess{border-color:var(--brand);background:var(--brand-soft)}
+.pbox small{display:block;margin-top:14px;color:var(--muted)}
+</style>
+</head>
+<body data-mode="pc">
+<div class="app" id="top">
+  <header>
+    <div class="logo">🖥️ IT Price Hub<small>ราคากลางไอที · เทียบทุกร้าน</small></div>
+    <div class="mode-switch">
+      <button data-mode-btn="mobile">📱 มือถือ</button>
+      <button data-mode-btn="pc">💻 PC</button>
+    </div>
+  </header>
+
+  <section class="hero">
+    <h1>ราคากลางอุปกรณ์ไอที เทียบทุกร้านในที่เดียว</h1>
+    <p>บอทดึงราคาจากเว็บร้านค้าให้อัตโนมัติ คำนวณราคากลาง และบอกว่าร้านไหนคุ้มที่สุด ทุกราคากลางมีลิงก์ไปยังหน้าร้าน</p>
+    <div class="updated" id="updated">⏳ กำลังโหลดข้อมูลราคา...</div>
+    <div class="search">
+      <input id="q" type="text" enterkeyhint="search" autocomplete="off" placeholder="พิมพ์ชื่อสินค้า เช่น 9800X3D, RTX 5060, iPhone 17">
+      <button id="clearQ" aria-label="ล้างคำค้น">✕</button>
+    </div>
+    <div class="stats" id="stats"></div>
+  </section>
+
+  <div class="layout">
+    <aside>
+      <div class="box cat-box"><h3>หมวดหมู่อุปกรณ์</h3><div class="cats" id="cats"></div></div>
+      <details class="box filters" id="filters">
+        <summary>⚙️ เรียงลำดับ & ร้านที่สะดวกซื้อ</summary>
+        <h3>เรียงตาม</h3>
+        <select id="sort">
+          <option value="asc">ราคากลาง: ต่ำ → สูง</option>
+          <option value="desc">ราคากลาง: สูง → ต่ำ</option>
+          <option value="spread">ราคาต่างกันระหว่างร้านมากสุด</option>
+          <option value="name">ชื่อสินค้า A → Z</option>
+        </select>
+        <h3>ร้านที่สะดวกซื้อ</h3>
+        <div class="shop-filter" id="shops"></div>
+        <p class="hint">ร้านแนะนำและตารางเทียบร้านคิดจากร้านที่ติ๊กไว้เท่านั้น ส่วนราคากลางคิดจากทุกร้านเสมอ</p>
+      </details>
+    </aside>
+
+    <main>
+      <div class="toolbar" id="count"></div>
+      <div class="grid" id="grid"></div>
+
+      <section class="panel" id="compare">
+        <h2>🏆 เปรียบเทียบร้านค้า</h2>
+        <p class="sub" id="compareSub"></p>
+        <div class="tbl"><table id="shopTable"></table></div>
+        <p class="other" id="other"></p>
+      </section>
+
+      <section class="panel" id="live">
+        <h2 id="liveTitle"></h2>
+        <p class="sub" id="liveSub"></p>
+        <div class="links" id="links"></div>
+      </section>
+
+      <footer id="foot"></footer>
+    </main>
+  </div>
+
+  <nav class="bnav">
+    <a href="#top"><span>🏠</span>สินค้า</a>
+    <a href="#compare"><span>🏆</span>เทียบร้าน</a>
+    <a href="#live"><span>🔎</span>ค้นทุกร้าน</a>
+  </nav>
+</div>
+
+<div class="picker" id="picker">
+  <div class="pbox">
+    <h2>คุณกำลังใช้อุปกรณ์อะไร?</h2>
+    <p>เลือกเพื่อจัดหน้าเว็บให้เหมาะกับหน้าจอ<br>(ระบบคาดว่าคุณใช้ <b id="guess"></b>)</p>
+    <div class="opts">
+      <button data-pick="mobile"><span>📱</span>มือถือ</button>
+      <button data-pick="pc"><span>💻</span>PC / โน้ตบุ๊ก</button>
+    </div>
+    <small>เปลี่ยนได้ตลอดที่ปุ่มมุมขวาบน</small>
+  </div>
+</div>
+
+<script>
+const CATS = [
+  {id:'all',      icon:'🗂️', name:'ทั้งหมด',                  kw:''},
+  {id:'cpu',      icon:'🧠', name:'ซีพียู (CPU)',              kw:'ซีพียู CPU'},
+  {id:'gpu',      icon:'🎮', name:'การ์ดจอ (VGA)',             kw:'การ์ดจอ'},
+  {id:'ram',      icon:'💾', name:'แรม (RAM)',                kw:'แรม DDR5'},
+  {id:'storage',  icon:'🗄️', name:'SSD / HDD',                kw:'SSD M.2 NVMe'},
+  {id:'mb',       icon:'🔌', name:'เมนบอร์ด',                 kw:'เมนบอร์ด'},
+  {id:'psu',      icon:'⚡', name:'พาวเวอร์ซัพพลาย',           kw:'Power Supply'},
+  {id:'case',     icon:'🧊', name:'เคส / ชุดระบายความร้อน',     kw:'เคสคอมพิวเตอร์'},
+  {id:'monitor',  icon:'🖥️', name:'จอมอนิเตอร์',              kw:'จอมอนิเตอร์'},
+  {id:'notebook', icon:'💻', name:'โน้ตบุ๊ก / Mac',            kw:'โน้ตบุ๊ก'},
+  {id:'phone',    icon:'📱', name:'สมาร์ทโฟน',                kw:'สมาร์ทโฟน'},
+  {id:'tablet',   icon:'📲', name:'แท็บเล็ต',                 kw:'แท็บเล็ต'},
+  {id:'gear',     icon:'🎧', name:'คีย์บอร์ด / เมาส์ / หูฟัง',  kw:'คีย์บอร์ด เมาส์'},
+  {id:'network',  icon:'📡', name:'เราเตอร์ / เน็ตเวิร์ก',      kw:'เราเตอร์ WiFi'},
+  {id:'printer',  icon:'🖨️', name:'ปริ้นเตอร์',                kw:'ปริ้นเตอร์'},
+];
+
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const baht = n => '฿' + Math.round(n).toLocaleString('th-TH');
+const pct = f => (f > 0 ? '+' : f < 0 ? '−' : '') + Math.abs(f * 100).toFixed(1) + '%';
+const norm = s => s.toLowerCase().replace(/\s+/g, '');
+const catOf = id => CATS.find(c => c.id === id) ?? {icon:'📦', name:id, kw:id};
+const isPC = () => document.body.dataset.mode === 'pc';
+const dt = iso => new Date(iso).toLocaleString('th-TH', {timeZone:'Asia/Bangkok', day:'numeric', month:'short', year:'numeric', hour:'2-digit', minute:'2-digit'}) + ' น.';
+const ago = iso => {
+  const m = Math.max(0, Math.round((Date.now() - new Date(iso)) / 6e4));
+  return m < 1 ? 'เมื่อสักครู่' : m < 60 ? `${m} นาทีที่แล้ว` : m < 1440 ? `${Math.floor(m / 60)} ชั่วโมงที่แล้ว` : `${Math.floor(m / 1440)} วันที่แล้ว`;
+};
+const ym = s => { const [y, m] = String(s).split('-').map(Number); return m ? new Date(y, m - 1).toLocaleDateString('th-TH', {month:'short', year:'numeric'}) : s; };
+const link = (url, html) => `<a href="${esc(url)}" target="_blank" rel="noopener">${html}</a>`;
+const searchUrl = (s, q) => s.search.replace('{q}', encodeURIComponent(q)).replace('{slug}', encodeURIComponent(q.trim().toLowerCase().replace(/\s+/g, '-')));
+const mem = {
+  get: k => { try { return localStorage.getItem(k); } catch { return null; } },
+  set: (k, v) => { try { localStorage.setItem(k, v); } catch {} },
+};
+const AV = {in:0, unknown:1, preorder:2, out:3};
+const state = {data:null, cat:'all', q:'', sort:'asc', live:'', shops:null};
+const shopName = id => state.data.stores[id]?.name ?? id;
+const bestOf = p => p.offers.filter(o => o.use && state.shops.has(o.store))
+  .sort((a, b) => a.price - b.price || AV[a.availability] - AV[b.availability])[0];
+
+async function load() {
+  try {
+    const res = await fetch('data/prices.json', {cache:'no-store'});
+    if (!res.ok) throw new Error('HTTP ' + res.status);
+    const data = await res.json();
+    if (data.updatedAt === state.data?.updatedAt) return;
+    state.data = data;
+  } catch (e) {
+    if (!state.data) $('#updated').textContent = location.protocol === 'file:'
+      ? '⚠️ เปิดไฟล์ตรง ๆ ไม่ได้ ต้องเปิดผ่านเว็บเซิร์ฟเวอร์'
+      : `⚠️ โหลดข้อมูลราคาไม่สำเร็จ (${e.message}) ถ้าเพิ่งตั้งค่าเสร็จ ให้รอบอทรันรอบแรกก่อน`;
+    return;
+  }
+  const S = state.data.stores, auto = Object.keys(S).filter(id => S[id].auto);
+  if (!state.shops) {
+    let saved = [];
+    try { saved = (JSON.parse(mem.get('itph-shops')) || []).filter(id => auto.includes(id)); } catch {}
+    state.shops = new Set(saved.length ? saved : auto);
+  }
+  renderAll();
+}
+
+function renderAll() { renderHead(); renderCats(); renderShops(); renderList(); renderLive(); }
+
+function renderHead() {
+  const d = state.data, s = d.summary;
+  const late = Date.now() - new Date(d.updatedAt) > 864e5;
+  $('#updated').innerHTML = `${late ? '⚠️' : '🕒'} อัปเดตราคาล่าสุด <b>${dt(d.updatedAt)}</b> <span>(${ago(d.updatedAt)})</span><br><span>${esc(d.schedule)}</span>`;
+  $('#stats').innerHTML = [
+    `📦 ${s.products} สินค้า`,
+    `⚖️ มีราคากลาง ${s.withMedian} รายการ`,
+    `✅ ดึงราคาสำเร็จ ${s.ok}/${s.links} ลิงก์`,
+    `🏪 ดึงอัตโนมัติ ${Object.values(d.stores).filter(x => x.auto).length} ร้าน`,
+  ].map(x => `<span>${x}</span>`).join('');
+  $('#foot').innerHTML = `ราคาทุกรายการดึงอัตโนมัติจากหน้าเว็บของร้าน และลิงก์กลับไปยังหน้าร้านพร้อมวันเวลาที่ดึง ·
+    <b>ราคากลาง</b> = ค่ามัธยฐานของราคาจากร้านที่มีของ ไม่รวมราคาผิดปกติและข้อมูลที่ดึงไม่สำเร็จนานเกิน 3 วัน ·
+    ราคาและโปรโมชันเปลี่ยนได้ตลอด โปรดตรวจสอบที่ร้านก่อนซื้อ · อัปเดตล่าสุด ${dt(d.updatedAt)}`;
+}
+
+function renderCats() {
+  const P = state.data.products;
+  $('#cats').innerHTML = CATS.map(c => {
+    const n = c.id === 'all' ? P.length : P.filter(p => p.cat === c.id).length;
+    return `<button class="cat${state.cat === c.id ? ' on' : ''}" data-cat="${c.id}">${c.icon} ${c.name}<span class="n">${n}</span></button>`;
+  }).join('');
+}
+
+function renderShops() {
+  const S = state.data.stores;
+  $('#shops').innerHTML = Object.keys(S).filter(id => S[id].auto).map(id =>
+    `<label><input type="checkbox" value="${id}"${state.shops.has(id) ? ' checked' : ''}> ${esc(S[id].name)}</label>`).join('');
+}
+
+function getList() {
+  const tokens = state.q.trim().split(/\s+/).filter(Boolean).map(norm);
+  const med = p => p.stats?.median;
+  const sorters = {
+    asc:    (a, b) => (med(a) ?? Infinity) - (med(b) ?? Infinity),
+    desc:   (a, b) => (med(b) ?? -Infinity) - (med(a) ?? -Infinity),
+    spread: (a, b) => (b.stats?.spread ?? -1) - (a.stats?.spread ?? -1),
+    name:   (a, b) => a.name.localeCompare(b.name),
+  };
+  return state.data.products
+    .filter(p => (state.cat === 'all' || p.cat === state.cat)
+      && tokens.every(t => norm(`${p.name} ${p.brand} ${p.spec} ${catOf(p.cat).name}`).includes(t)))
+    .sort(sorters[state.sort]);
+}
+
+function trendHtml(t) {
+  const v = t.map(x => x[1]), W = 110, H = 26, lo = Math.min(...v), hi = Math.max(...v);
+  const pts = v.map((y, i) => `${(i / (v.length - 1) * W).toFixed(1)},${(hi === lo ? H / 2 : H - 3 - (y - lo) / (hi - lo) * (H - 6)).toFixed(1)}`).join(' ');
+  const ch = (v.at(-1) - v[0]) / v[0];
+  const days = Math.round((new Date(t.at(-1)[0]) - new Date(t[0][0])) / 864e5);
+  return `<div class="trend ${ch < 0 ? 'down' : ch > 0 ? 'up' : ''}">
+    <svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" aria-hidden="true"><polyline points="${pts}" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+    <span>ราคากลาง${ch ? ' ' + pct(ch) : 'คงที่'} ใน ${days} วัน</span></div>`;
+}
+
+function offerRow(o, best) {
+  const chips = [];
+  if (o.price != null) {
+    if (o.availability === 'in') chips.push('<span class="chip in">มีของ</span>');
+    if (o.availability === 'out') chips.push('<span class="chip out">ของหมด</span>');
+    if (o.availability === 'preorder') chips.push('<span class="chip">พรีออเดอร์</span>');
+    if (o.outlier) chips.push('<span class="chip warn" title="ต่างจากร้านอื่นมากผิดปกติ">ราคาผิดปกติ</span>');
+    if (o.prevPrice && Date.now() - new Date(o.changedAt) < 7 * 864e5) {
+      const d = o.price - o.prevPrice;
+      chips.push(`<span class="chip ${d < 0 ? 'in' : 'out'}">${d < 0 ? '▼' : '▲'} ${baht(Math.abs(d))}</span>`);
+    }
+  }
+  if (o.status === 'mismatch') chips.push(`<span class="chip warn">หน้าเว็บอาจไม่ใช่สินค้านี้</span>`);
+  else if (o.stale) chips.push(`<span class="chip warn">ข้อมูลเก่า</span>`);
+  else if (o.price != null && !o.ok) chips.push(`<span class="chip warn">รอบล่าสุดดึงไม่สำเร็จ</span>`);
+  const price = o.price != null
+    ? `<span class="p">${baht(o.price)}${o === best ? '<span class="low">แนะนำ</span>' : ''}</span>`
+    : `<span class="p na">${o.linkOnly ? 'ดูราคาที่ร้าน' : 'ดึงราคาไม่ได้'}</span>`;
+  const vs = o.price != null && o.vsMedian != null
+    ? `<span class="vs ${o.vsMedian < 0 ? 'down' : o.vsMedian > 0 ? 'up' : ''}">${o.vsMedian ? pct(o.vsMedian) + ' จากราคากลาง' : 'เท่าราคากลาง'}</span>` : '';
+  const when = o.lastOk ? `ราคา ณ ${dt(o.lastOk)}` : o.linkOnly ? 'แหล่งอ้างอิง กดลิงก์เพื่อดูราคาสด' : `ดึงไม่สำเร็จ: ${esc(o.error)}`;
+  return `<li${o === best ? ' class="pick"' : ''}>
+    <div class="row">${link(o.url, esc(shopName(o.store)) + ' ↗')}${price}</div>
+    ${vs || chips.length ? `<div class="note">${vs}${chips.join('')}</div>` : ''}
+    <div class="note">${when}</div>
+  </li>`;
+}
+
+function card(p) {
+  const c = catOf(p.cat), s = p.stats, best = bestOf(p);
+  const offers = [...p.offers].sort((a, b) => (a.price ?? Infinity) - (b.price ?? Infinity));
+  const mid = s
+    ? `<div class="mid"><div><small>ราคากลาง${s.oosOnly ? ' (ทุกร้านของหมด)' : ''}</small><b>${baht(s.median)}</b></div>
+        <div class="rng">จาก ${s.count} ร้าน${s.count > 1 ? `<br>${baht(s.min)} – ${baht(s.max)}` : ''}</div></div>`
+    : `<div class="mid none"><div><small>ยังไม่มีราคากลาง</small><b>บอทยังดึงราคาไม่ได้ กดดูราคาที่ร้านด้านล่าง</b></div></div>`;
+  const rec = best
+    ? `<div class="rec">✅ <b>แนะนำ ${link(best.url, esc(shopName(best.store)))} ${baht(best.price)}</b>
+        ${best.price < s.median ? `<span class="save">ถูกกว่าราคากลาง ${baht(s.median - best.price)}</span>` : ''}
+        ${best.availability === 'in' ? '<span class="chip in">มีของ</span>' : ''}</div>`
+    : s ? '<div class="rec warn">ไม่มีร้านที่มีของ ในกลุ่มร้านที่คุณเลือก</div>' : '';
+  const msrp = p.msrp
+    ? `<div class="msrp">ราคาตั้ง/เปิดตัว ${baht(p.msrp.price)} · ที่มา ${link(p.msrp.url, esc(p.msrp.source))}${p.msrp.date ? ` (${ym(p.msrp.date)})` : ''}${
+        s ? ` · ราคากลางตอนนี้ <span class="vs ${s.median < p.msrp.price ? 'down' : 'up'}">${pct((s.median - p.msrp.price) / p.msrp.price)}</span>` : ''}</div>`
+    : '';
+  return `<article class="card">
+    <div class="meta"><span class="tag">${c.icon} ${c.name}</span>${p.brand ? `<span class="tag">${esc(p.brand)}</span>` : ''}</div>
+    <h3>${esc(p.name)}</h3>
+    ${p.spec ? `<p class="spec">${esc(p.spec)}</p>` : ''}
+    ${mid}${rec}${p.trend?.length > 1 ? trendHtml(p.trend) : ''}${msrp}
+    <details class="offers"${isPC() ? ' open' : ''}>
+      <summary>เทียบราคาทุกร้าน (${p.offers.length})</summary>
+      <ul>${offers.map(o => offerRow(o, best)).join('')}</ul>
+    </details>
+    <button class="live-btn" data-live="${esc(p.q || p.name)}">🔎 ค้นราคาสินค้านี้จากทุกแหล่ง</button>
+  </article>`;
+}
+
+function renderList() {
+  if (!state.data) return;
+  const list = getList(), c = catOf(state.cat);
+  $('#count').textContent = `พบ ${list.length} รายการ` + (state.cat !== 'all' ? ` ในหมวด ${c.name}` : '') + (state.q ? ` สำหรับ "${state.q}"` : '');
+  $('#grid').innerHTML = list.length ? list.map(card).join('') :
+    `<div class="empty">ยังไม่มีสินค้า "${esc(state.q || c.name)}" ในระบบ<br>
+      ค้นราคาสดจากทุกแหล่งได้ทันที หรือเพิ่มสินค้าใน data/catalog.json ให้บอทติดตามราคา<br>
+      <button class="live-btn" data-live="${esc(state.q || c.kw)}">🔎 ค้นราคาสดจากทุกแหล่ง</button></div>`;
+  renderCompare(list);
+}
+
+function renderCompare(list) {
+  const S = state.data.stores, rows = {};
+  for (const p of list) {
+    const best = bestOf(p);
+    for (const o of p.offers) {
+      if (!S[o.store]?.auto || !state.shops.has(o.store)) continue;
+      const r = rows[o.store] ??= {id:o.store, links:0, ok:0, priced:0, inStock:0, wins:0, vs:[]};
+      r.links++;
+      if (o.ok) r.ok++;
+      if (o.use) { r.priced++; r.vs.push(o.vsMedian); if (o.availability === 'in') r.inStock++; }
+      if (o === best) r.wins++;
+    }
+  }
+  const arr = Object.values(rows)
+    .map(r => ({...r, avg: r.vs.length ? r.vs.reduce((a, b) => a + b, 0) / r.vs.length : null}))
+    .sort((a, b) => b.wins - a.wins || (a.avg ?? 9) - (b.avg ?? 9));
+  $('#compareSub').textContent = `สรุปจาก ${list.length} สินค้าที่แสดงอยู่ · ค่าติดลบ = ถูกกว่าราคากลาง`;
+  $('#shopTable').innerHTML = `<thead><tr><th>อันดับ</th><th>ร้าน</th><th>ถูกที่สุด</th><th>เทียบราคากลาง (เฉลี่ย)</th><th>มีราคา / มีของ</th><th>ดึงสำเร็จ</th></tr></thead><tbody>${
+    arr.map((r, i) => `<tr>
+      <td>${i === 0 && r.wins ? '🏆' : i + 1}</td>
+      <td>${link(S[r.id].home, `<b>${esc(S[r.id].name)}</b>`)}<br><small>${esc(S[r.id].type)}</small></td>
+      <td><b>${r.wins}</b> รายการ</td>
+      <td class="vs ${r.avg < 0 ? 'down' : r.avg > 0 ? 'up' : ''}">${r.avg == null ? '–' : pct(r.avg)}</td>
+      <td>${r.priced} / ${r.inStock}</td>
+      <td>${r.ok}/${r.links}</td>
+    </tr>`).join('') || '<tr><td colspan="6">ยังไม่มีข้อมูลร้านสำหรับสินค้าที่แสดง</td></tr>'
+  }</tbody>`;
+  const others = Object.values(S).filter(s => !s.auto);
+  $('#other').innerHTML = others.length ? '🔗 แหล่งอ้างอิงเพิ่มเติม: ' + others.map(s => link(s.home, esc(s.name))).join(' · ') : '';
+}
+
+function renderLive() {
+  if (!state.data) return;
+  const q = state.live.trim();
+  $('#liveTitle').textContent = q ? `🔎 ค้นราคา "${q}" จากทุกแหล่ง` : '🔎 ค้นราคาสดจากทุกแหล่ง';
+  $('#liveSub').textContent = q ? 'กดเพื่อเปิดผลค้นหาราคาล่าสุดในแต่ละแหล่ง' : 'พิมพ์ชื่อสินค้าหรือกดปุ่มค้นในการ์ดสินค้า';
+  $('#links').innerHTML = Object.values(state.data.stores).filter(s => s.search).map(s =>
+    `<a href="${esc(q ? searchUrl(s, q) : s.home)}" target="_blank" rel="noopener">${esc(s.name)} ↗<small>${esc(s.type)}</small></a>`).join('');
+}
+
+function setMode(mode, save = true) {
+  document.body.dataset.mode = mode;
+  $('#vp').content = mode === 'pc' ? 'width=1280' : 'width=device-width, initial-scale=1';
+  document.querySelectorAll('[data-mode-btn]').forEach(b => b.classList.toggle('on', b.dataset.modeBtn === mode));
+  $('#filters').open = mode === 'pc';
+  $('#picker').classList.remove('show');
+  if (save) mem.set('itph-mode', mode);
+  renderList();
+}
+
+document.addEventListener('click', e => {
+  const t = e.target.closest('[data-mode-btn],[data-pick],[data-cat],[data-live]');
+  if (!t) return;
+  const d = t.dataset;
+  if (d.modeBtn || d.pick) return setMode(d.modeBtn || d.pick);
+  if (d.cat) {
+    state.cat = d.cat;
+    if (!state.q) state.live = catOf(d.cat).kw;
+    document.querySelectorAll('.cat').forEach(b => b.classList.toggle('on', b.dataset.cat === state.cat));
+    renderList(); renderLive();
+    return;
+  }
+  if (d.live !== undefined) {
+    state.live = d.live;
+    renderLive();
+    $('#live').scrollIntoView({behavior:'smooth'});
+  }
+});
+$('#q').addEventListener('input', e => { state.q = state.live = e.target.value; renderList(); renderLive(); });
+$('#clearQ').addEventListener('click', () => { $('#q').value = state.q = ''; state.live = catOf(state.cat).kw; renderList(); renderLive(); });
+$('#sort').addEventListener('change', e => { state.sort = e.target.value; renderList(); });
+$('#shops').addEventListener('change', e => {
+  state.shops[e.target.checked ? 'add' : 'delete'](e.target.value);
+  mem.set('itph-shops', JSON.stringify([...state.shops]));
+  renderList();
+});
+
+const savedMode = mem.get('itph-mode');
+const guess = (matchMedia('(max-width: 768px)').matches || /Android|iPhone|iPad|Mobile/i.test(navigator.userAgent)) ? 'mobile' : 'pc';
+setMode(savedMode || guess, false);
+if (!savedMode) {
+  $('#guess').textContent = guess === 'mobile' ? 'มือถือ' : 'PC';
+  $(`[data-pick="${guess}"]`).classList.add('guess');
+  $('#picker').classList.add('show');
+}
+load();
+</script>
+</body>
+</html>
