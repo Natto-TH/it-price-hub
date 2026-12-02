@@ -1,0 +1,14 @@
+{
+  "name": "it-price-hub",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "update": "node scraper/update.js",
+    "test-url": "node scraper/update.js --test"
+  },
+  "dependencies": {
+    "cheerio": "^1.0.0",
+    "playwright": "^1.49.0",
+    "robots-parser": "^3.0.1"
+  }
+}
