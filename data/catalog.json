@@ -1,0 +1,49 @@
+{
+  "products": [
+    {
+      "id": "ryzen7-9800x3d",
+      "name": "AMD Ryzen 7 9800X3D (กล่อง)",
+      "cat": "cpu",
+      "brand": "AMD",
+      "spec": "8C/16T · 4.7–5.2GHz · L3 96MB · AM5 · 120W",
+      "q": "Ryzen 7 9800X3D",
+      "exclude": ["tray"],
+      "links": {
+        "advice": "https://www.advice.co.th/product/cpu/amd-am5/cpu-amd-am5-ryzen-7-9800x3d",
+        "jib": "https://www.jib.co.th/web/product/readProduct/71891/2596/",
+        "bnn": "https://www.bnn.in.th/th/p/amd-cpu-ryzen-7-9800x3d-47ghz-8c16t-am5-9000series-730143315289_z3qxvv",
+        "ihavecpu": "https://ihavecpu.com/product/25098/cpu-(%E0%B8%8B%E0%B8%B5%E0%B8%9E%E0%B8%B5%E0%B8%A2%E0%B8%B9)-amd-am5-ryzen-7-9800x3d-4.7ghz-8c-16t-(3y)",
+        "priceza": "https://www.priceza.com/s/%E0%B8%A3%E0%B8%B2%E0%B8%84%E0%B8%B2/amd-ryzen-7-9800x3d"
+      }
+    },
+    {
+      "id": "asus-dual-rtx5060-oc",
+      "name": "ASUS Dual GeForce RTX 5060 OC Edition 8GB GDDR7",
+      "cat": "gpu",
+      "brand": "ASUS",
+      "spec": "8GB GDDR7 · พัดลม Axial-tech คู่ · หนา 2.5 สล็อต",
+      "q": "ASUS Dual RTX 5060 OC",
+      "must": ["dual", "5060"],
+      "exclude": ["5060ti"],
+      "links": {
+        "advice": "https://www.advice.co.th/product/graphic-card-vga-/nvidia-5000-series/vga-asus-geforce-rtx-5060-dual-o8g-8gb-gddr7",
+        "jib": "https://www.jib.co.th/web/product/readProduct/76790/2988/VGA--%E0%B8%81%E0%B8%B2%E0%B8%A3%E0%B9%8C%E0%B8%94%E0%B9%81%E0%B8%AA%E0%B8%94%E0%B8%87%E0%B8%9C%E0%B8%A5--ASUS-DUAL-GEFORCE-RTX-5060-8GB-GDDR7-OC-EDITION"
+      }
+    },
+    {
+      "id": "iphone-17-256",
+      "name": "iPhone 17 256GB",
+      "cat": "phone",
+      "brand": "Apple",
+      "spec": "รุ่นเริ่มต้นของ iPhone 17 ซีรีส์",
+      "q": "iPhone 17 256GB",
+      "must": ["iphone17"],
+      "exclude": ["17pro", "promax", "iphoneair", "iphone17e"],
+      "links": {
+        "powerbuy": "https://www.powerbuy.co.th/th/product/APPLE-iPhone-17-256GB-Black-307488",
+        "apple": "https://www.apple.com/th/shop/buy-iphone/iphone-17"
+      },
+      "msrp": { "price": 29900, "source": "MGR Online", "date": "2025-09-09", "url": "https://mgronline.com/cyberbiz/detail/9680000086484" }
+    }
+  ]
+}
